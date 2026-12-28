@@ -111,7 +111,7 @@
             --palette-dark-beige: #c9cfab;
             --palette-light-grey: #f4f6eb;
 
-            --background: var(--palette-white);
+            --background: var(--palette-beige);
             --surface: var(--palette-beige);
             --text: var(--palette-black);
             --border: var(--palette-dark-beige);
