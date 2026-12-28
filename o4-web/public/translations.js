@@ -1,5 +1,5 @@
 /**
- * All the words translations used in the ChitChat application.
+ * All the words and their translations used in the ChitChat application.
  */
 const translations = {
     en: {
