@@ -545,6 +545,7 @@
 
         /* Chat message form and input container */
         #messageForm {
+            --message-input-left-padding: max(8.33vw, calc(var(--page-left-gap) + var(--private-message-size) * 1.1 + 8px));
             position: relative;
             display: grid;
             grid-template-columns: 1fr auto;
@@ -589,7 +590,7 @@
             font-size: clamp(16px, 2vh, 20px);
             font-family: 'Inter', sans-serif;
             font-weight: 500;
-            padding: 2.34vh max(8.33vw, calc(var(--page-right-gap) + var(--send-button-size) * 1.1 + 8px)) 2.34vh 8.33vw;
+            padding: 2.34vh max(8.33vw, calc(var(--page-right-gap) + var(--send-button-size) * 1.1 + 8px)) 2.34vh var(--message-input-left-padding);
             resize: none;
             overflow-y: auto;
             overflow-x: hidden;
@@ -641,7 +642,7 @@
         /* Private recipient prefix and placeholder */
         .private-input-overlay {
             position: absolute;
-            left: 8.33vw;
+            left: var(--message-input-left-padding);
             right: 8.33vw;
             top: 50%;
             transform: translateY(-50%);

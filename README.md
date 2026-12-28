@@ -167,7 +167,6 @@ Additional backend functionality includes:
   clears the in-memory history. Expiration does not remove messages already displayed in a browser.
 - **Timestamps:** Server-generated chat messages use UTC, and message timestamps are sent as
   Unix epoch milliseconds so clients can display them in the user's local time.
-
 ### 5.3 AI Bot (`o4-ai-bot`)
 
 The AI bot replies publicly to messages in the `AIBot` channel and privately to messages
@@ -327,7 +326,7 @@ https://o4-web-sdx-assignment-juhanaku.2.rahtiapp.fi
 
 ## Changes made to original server 
 
-I added 
+I have added 
 -  **username length < 20 char** 
 - **channel name length < 15 char**
 - **in-memory storage for public chat messages for 20 min**

@@ -281,7 +281,7 @@
         privateInputOverlay.classList.remove("hidden");
         const prefixWidth = privatePrefix.offsetWidth || 70;
         messageInput.style.paddingLeft =
-            `calc(8.33vw + ${prefixWidth}px)`;
+            `calc(var(--message-input-left-padding) + ${prefixWidth}px)`;
         privatePlaceholder.hidden = false;
         
         messageInput.style.color = "";
