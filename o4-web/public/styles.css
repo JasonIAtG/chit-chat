@@ -46,6 +46,7 @@
             --palette-green: #5fa97a;       
 
             --background: var(--palette-background);
+            --chat-view-background: var(--palette-background);
             --surface: var(--palette-surface);
             --text: var(--palette-white);
             --border: var(--palette-slate);
@@ -112,6 +113,7 @@
             --palette-light-grey: #f4f6eb;
 
             --background: var(--palette-beige);
+            --chat-view-background: var(--palette-light-grey);
             --surface: var(--palette-beige);
             --text: var(--palette-black);
             --border: var(--palette-dark-beige);
@@ -166,7 +168,7 @@
         /* Page body and global viewport behavior */
         body {
             margin: 0;
-            background-color: var(--background);
+            background-color: var(--chat-view-background);
             font-family: 'Inter', sans-serif;
             font-size: 25px;
             color: var(--text);
