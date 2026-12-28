@@ -167,9 +167,6 @@ Additional backend functionality includes:
   clears the in-memory history. Expiration does not remove messages already displayed in a browser.
 - **Timestamps:** Server-generated chat messages use UTC, and message timestamps are sent as
   Unix epoch milliseconds so clients can display them in the user's local time.
-- **Bot channel:** The `botchannel` setting selects both the channel name and its message file
-  in the server's working directory. For example, `odysseuKirjaBot` uses
-  `odysseuKirjaBot.txt`. The bot channel is created only if the matching file exists.
 
 ### 5.3 AI Bot (`o4-ai-bot`)
 
@@ -312,7 +309,7 @@ https://o4-web-sdx-assignment-juhanaku.2.rahtiapp.fi
 ---
 
 **Application name:** ChitChat  
-**Backend code:** [O4-server GitHub repository](https://github.com/anttijuu/O4-server)  
+**Backend code:** `src` folder  
 **Platform:** CSC Rahti / Red Hat OpenShift  
 **Architecture:** Multi-component containerized application  
 **Internal service discovery:** OpenShift ClusterIP Services  
