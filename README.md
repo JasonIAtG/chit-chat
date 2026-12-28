@@ -4,9 +4,9 @@
 The current GUI version is not yet optimized for mobile. It is almost unusable if accessed on mobilephones, especially using vertical mode. Mobile optimization is the next step in development.
 ---
 
-Project description (Sytem Overview) can be found below. The source code files I have created for this project are located inside the `O4-web` directory, including AI-Bot, Welcome-Bot and o4-web files. Below is the overview of the whle project. 
+Project description (Sytem Overview) can be found below. The source code files I have created for this project are located inside the `O4-web` directory, including AI-Bot, Welcome-Bot and o4-web files. I have made also few small changes to the server (changes are listed below in the **section 5.2**) Below is the overview of the whole project. 
 
-The first version of the new web interface is now available. I designed the interface myself, without AI assistance, to reflect my own design preferences and ideas.
+The first version of the **new web interface** is now available. I designed the interface myself, without AI assistance, to reflect my own design preferences and ideas.
 
 You can access it here: [https://o4-web-sdx-assignment-juhanaku.2.rahtiapp.fi/](https://o4-web-sdx-assignment-juhanaku.2.rahtiapp.fi/).
 
@@ -89,11 +89,12 @@ The `o4-web` component contains `server.js`, which acts as the web application's
 
 It provides the ChitChat interface that users access through their web browsers.
 
-The browser interface is divided into three files in `o4-web/public`:
+The browser interface is divided into four files in `o4-web/public`:
 
 - `index.html` defines the page structure.
 - `styles.css` defines the layout, colors and themes.
 - `chat.js` handles login, channels, messages and other interface interactions.
+- `translations.js` contains the English and Finnish interface translations.
 
 The Node.js server serves these files and connects the browser to the backend through a
 WebSocket-to-TCP bridge. The interface supports channel switching, private messages, replies
@@ -103,14 +104,16 @@ Chat messages support Markdown, including headings, emphasis, lists, links, tabl
 blocks. Raw HTML is displayed as text, and Markdown images are shown as their alt text
 without loading remote images. Press Enter to send a message or Shift+Enter to insert a
 line break.
-Use **EXIT** next to the theme control to disconnect and return to the login screen.
+Use **Leave chat** next to the theme control to disconnect and return to the login screen.
+The language selector switches the interface between English and Finnish and remembers the
+choice in the browser. User and bot messages and channel names are not translated.
 
 Theme colors are defined in `o4-web/public/styles.css`: `:root` contains the dark theme and
 `body.light-theme` contains the light theme. Each theme's `--palette-*` variables hold
 its colors, while component variables control individual backgrounds, text, status
 indicators, scrollbars and button icons.
 
-The browser communicates with the web application using HTTPS in production, assuming the OpenShift Route is configured with TLS.
+The browser communicates with the web application using HTTPS in production.
 
 The web application's internal OpenShift Service listens on port `8080`.
 
@@ -171,7 +174,7 @@ Additional backend functionality includes:
 ### 5.3 AI Bot (`o4-ai-bot`)
 
 The AI bot replies publicly to messages in the `AIBot` channel and privately to messages
-addressed to `O4AIBot`, including messages sent from other channels. Private messages are sent
+addressed to `ChitChat_AIBot`, including messages sent from other channels. Private messages are sent
 to the Groq API to generate a response, but are not added to the shared public conversation
 history. Each private request is independent and does not retain previous private messages.
 
@@ -202,6 +205,7 @@ It connects to the backend server using the same configuration as `o4-ai-bot`:
 O4_HOST=o4-server
 O4_PORT=10000
 ```
+The welcome bot sends a private message to users when they join the main channel.
 
 The welcome bot communicates with `o4-server` through the internal OpenShift network using TCP on port `10000`.
 

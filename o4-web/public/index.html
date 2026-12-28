@@ -11,29 +11,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="/vendor/markdown-it.min.js"></script>
 
+    <!-- CSS styles for the chat application -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <!-- 
-HTML structure for the chat application, including login screen, channel sidebar, chat view, and theme control.
--->
-<!--    
---------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------
+HTML structure for the chat application, including login screen, 
+channel sidebar, chat view, and theme control slider.
 -->
 
 
 <body>
 
-<!-- Theme control -->
+<!-- Theme control slider and language selection -->
+<!--  ------------------------------------------------------  -->
 <div class="theme-control">
-    <button id="exitButton" class="exit-button" type="button" hidden>Leave chat</button>
-    <span class="theme-label">Color theme</span>
+    <label for="languageSelect" class="theme-label" data-i18n="language">Language</label>
+    <select id="languageSelect">
+        <option value="en">English</option>
+        <option value="fi">suomi</option>
+    </select>
+    <button id="exitButton" class="exit-button" type="button" data-i18n="leaveChat" hidden>Leave chat</button>
+    <span class="theme-label" data-i18n="colorTheme">Color theme</span>
     <button
         id="themeToggle"
         class="theme-toggle"
@@ -44,45 +43,59 @@ HTML structure for the chat application, including login screen, channel sidebar
 </div>
 
 <!-- Username login screen -->
+<!--  ------------------------------------------------------  -->
+<!--  ------------------------------------------------------  -->
+<!--  ------------------------------------------------------  -->
 <div id="login" class="login-screen">
 
         <div class="app-logo">
-            <img src="images/ChitChat.svg" alt="ChitChat logo">
+            <img src="images/ChitChat.svg" alt="ChitChat logo" data-i18n-alt="logo">
         </div>
 
         <div class="username-field">
             <input
                 id="username"
                 placeholder="Choose a username"
+                data-i18n-placeholder="chooseUsername"
                 maxlength="20"
             >
             <span id="usernameCounter" class="character-counter">0/20</span>
         </div>
 
-        <button id="join" disabled>JOIN</button>
+        <button id="join" data-i18n="join" disabled>JOIN</button>
         <div id="loginError" class="login-error" role="alert" hidden></div>
 
     </div>
 
+<!--  Username taken dialog (opens if username is already taken) -->
+<!--  ------------------------------------------------------  -->
+<!--  ------------------------------------------------------  -->
 <dialog id="usernameTakenDialog" class="username-taken-dialog" aria-labelledby="usernameTakenMessage">
-    <p id="usernameTakenMessage"><span id="usernameTakenName" class="username-taken-name"></span> is already here<br>Choose another name</p>
+    <p id="usernameTakenMessage"><span id="usernameTakenName" class="username-taken-name"></span><span data-i18n="usernameTaken"> is already here</span><br><span data-i18n="chooseAnotherName">Choose another name</span></p>
     <form method="dialog">
-        <button type="submit" autofocus>CLOSE</button>
+        <button type="submit" data-i18n="close" autofocus>CLOSE</button>
     </form>
 </dialog>
+
+
+<!-- Main chat view -->
+<!--  ------------------------------------------------------  -->
+<!--  ------------------------------------------------------  -->
+<!--  ------------------------------------------------------  -->
+
 
 <!-- Main brand logo -->
 <main class="app-layout">
 <div class="brand-logo">
-    <img src="images/ChitChat.svg" alt="ChitChat logo">
+    <img src="images/ChitChat.svg" alt="ChitChat logo" data-i18n-alt="logo">
 </div>
 
 <!-- Channel sidebar -->
-<div class="channels-title">CHANNELS</div>
+<div class="channels-title" data-i18n="channels">CHANNELS</div>
 <aside id="channelSidebar" class="channel-sidebar">
     <div id="channelList">
         <div class="channel-list-header">
-            <span class="channels-online">ONLINE</span>
+            <span class="channels-online" data-i18n="online">ONLINE</span>
         </div>
         <div id="channels"></div>
     </div>
@@ -92,12 +105,13 @@ HTML structure for the chat application, including login screen, channel sidebar
             <input
                 id="newChannel"
                 placeholder="Create a new channel"
+                data-i18n-placeholder="createChannel"
                 maxlength="15"
             >
             <span id="channelCounter" class="character-counter">0/15</span>
         </div>
 
-        <button id="switchChannel" type="button" disabled>
+        <button id="switchChannel" type="button" data-i18n="join" disabled>
             JOIN
         </button>
     </div>
@@ -108,7 +122,7 @@ HTML structure for the chat application, including login screen, channel sidebar
     <div class="channel-title-box">
         <span id="channelTitle">main</span>
     </div>
-    <span id="status">Not connected</span>
+    <span id="status" data-i18n="notConnected">Not connected</span>
 </div>
 <div class="chat">
 
@@ -116,7 +130,7 @@ HTML structure for the chat application, including login screen, channel sidebar
 
     <form id="messageForm" hidden>
         <div class="username-title-box">
-            <span id="messageUsername">JuhanaJuhanaJuhana20</span>
+            <span id="messageUsername"></span>
         </div>
         <div id="replyPreview" class="reply-preview">
             <div id="replyPreviewText" class="reply-preview-text"></div>
@@ -125,6 +139,7 @@ HTML structure for the chat application, including login screen, channel sidebar
                 class="reply-preview-close"
                 type="button"
                 aria-label="Cancel reply"
+                data-i18n-aria-label="cancelReply"
             >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -136,6 +151,7 @@ HTML structure for the chat application, including login screen, channel sidebar
             id="privateMessageButton"
             type="button"
             aria-label="Show active users"
+            data-i18n-aria-label="showUsers"
         >
             <span class="private-icon" aria-hidden="true"></span>
         </button>
@@ -144,7 +160,7 @@ HTML structure for the chat application, including login screen, channel sidebar
 
         <div id="privateInputOverlay" class="private-input-overlay hidden">
             <span id="privatePrefix" class="private-prefix"></span>
-            <span id="privatePlaceholder" class="private-placeholder">
+            <span id="privatePlaceholder" class="private-placeholder" data-i18n="privatePlaceholder">
                 Send private message...
             </span>
         </div>
@@ -155,9 +171,9 @@ HTML structure for the chat application, including login screen, channel sidebar
             autocomplete="off"
             rows="2"
         ></textarea>
-        <button id="sendButton" type="submit" aria-label="Send">
+        <button id="sendButton" type="submit" aria-label="Send" data-i18n-aria-label="send">
             <span class="send-icon" aria-hidden="true"></span>
-            <span class="send-label" aria-hidden="true">Send</span>
+            <span class="send-label" aria-hidden="true" data-i18n="send">Send</span>
         </button>
     </form>
 
@@ -166,17 +182,10 @@ HTML structure for the chat application, including login screen, channel sidebar
 
 <!-- 
     JavaScript code for handling WebSocket communication, user interactions, and UI updates.
----------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------
 
 -->  
 
+<script src="translations.js"></script>
 <script src="chat.js"></script>
 
 </body>

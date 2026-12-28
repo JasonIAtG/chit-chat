@@ -47,6 +47,7 @@
     const channelTitle = document.getElementById("channelTitle");
     const themeToggle = document.getElementById("themeToggle");
     const exitButton = document.getElementById("exitButton");
+    const languageSelect = document.getElementById("languageSelect");
 
     privateMessageButton.addEventListener("click", () => {
         const isOpen = privateMessageButton.classList.contains("open");
@@ -73,6 +74,67 @@
     let replyToMessage = null;
     const messagesById = new Map();
     const pendingReplyPreviews = new Map();
+    let language = localStorage.getItem("chitchat-language") === "fi" ? "fi" : "en";
+
+    function translate(key, values = {}) {
+        return translations[language][key].replace(/\{(\w+)\}/g, (match, name) =>
+            Object.prototype.hasOwnProperty.call(values, name) ? values[name] : match
+        );
+    }
+
+    function setTranslatedText(element, key) {
+        element.dataset.i18n = key;
+        element.textContent = translate(key);
+    }
+
+    function setServerError(element, error) {
+        const key = Object.prototype.hasOwnProperty.call(serverErrorKeys, error)
+            ? serverErrorKeys[error]
+            : null;
+        if (key) {
+            setTranslatedText(element, key);
+        } else {
+            delete element.dataset.i18n;
+            element.textContent = error;
+        }
+    }
+
+    function updateMessagePlaceholder() {
+        messageInput.placeholder = privateRecipient
+            ? ""
+            : replyToMessage
+                ? translate("replyTo", { sender: replyToMessage.sender })
+                : translate("messagePlaceholder");
+    }
+
+    function applyLanguage() {
+        document.documentElement.lang = language;
+        languageSelect.value = language;
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            element.textContent = translate(element.dataset.i18n);
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+            element.placeholder = translate(element.dataset.i18nPlaceholder);
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+            element.alt = translate(element.dataset.i18nAlt);
+        });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
+            element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel, {
+                sender: element.dataset.sender
+            }));
+        });
+        themeToggle.setAttribute("aria-label", translate(
+            document.body.classList.contains("light-theme") ? "darkTheme" : "lightTheme"
+        ));
+        updateMessagePlaceholder();
+    }
+
+    languageSelect.addEventListener("change", () => {
+        language = languageSelect.value;
+        localStorage.setItem("chitchat-language", language);
+        applyLanguage();
+    });
 
     function createMessageId() {
         if (
@@ -90,13 +152,14 @@
         document.body.classList.toggle("light-theme", isLight);
         themeToggle.setAttribute(
             "aria-label",
-            isLight ? "Switch to dark theme" : "Switch to light theme"
+            translate(isLight ? "darkTheme" : "lightTheme")
         );
         localStorage.setItem("chitchat-theme", theme);
     }
 
     const savedTheme = localStorage.getItem("chitchat-theme");
     applyTheme(savedTheme === "light" ? "light" : "dark");
+    applyLanguage();
 
     themeToggle.addEventListener("click", () => {
         const nextTheme =
@@ -173,7 +236,7 @@
         privatePrefix.textContent = "";
         privatePlaceholder.hidden = false;
         messageInput.style.paddingLeft = "";
-        messageInput.placeholder = "Write something...";
+        updateMessagePlaceholder();
         messageInput.style.color = "";
         sendButton.classList.remove("private-mode");
         updateSendButton();
@@ -187,9 +250,7 @@
             sender,
             text
         };
-        if (!privateRecipient) {
-            messageInput.placeholder = `Reply to ${sender}`;
-        }
+        updateMessagePlaceholder();
         replyPreviewText.textContent =
             `${sender}: ${text.length > 80 ? text.substring(0, 80) + "..." : text}`;
         replyPreview.classList.add("open");
@@ -203,9 +264,7 @@
     function clearMessageReply() {
         replyToMessage = null;
         replyPreview.classList.remove("open");
-        if (!privateRecipient) {
-            messageInput.placeholder = "Write something...";
-        }
+        updateMessagePlaceholder();
     }
 
     closeReplyPreview.addEventListener("click", () => {
@@ -276,7 +335,6 @@
             && !privateRecipient
         ) {
             clearMessageReply();
-            messageInput.placeholder = "Write something...";
             event.preventDefault();
         }
     });
@@ -288,12 +346,13 @@
         const searchInput = document.createElement("input");
         searchInput.type = "text";
         searchInput.className = "user-list-search";
-        searchInput.placeholder = "Search users";
+        searchInput.dataset.i18nPlaceholder = "searchUsers";
+        searchInput.placeholder = translate("searchUsers");
         userListPopup.appendChild(searchInput);
 
         const channelTitle = document.createElement("div");
         channelTitle.className = "user-list-section";
-        channelTitle.textContent = "ON THIS CHANNEL";
+        setTranslatedText(channelTitle, "usersOnChannel");
         userListPopup.appendChild(channelTitle);
 
         channelUsers
@@ -311,7 +370,7 @@
 
         const serverTitle = document.createElement("div");
         serverTitle.className = "user-list-section";
-        serverTitle.textContent = "ON THE SERVER";
+        setTranslatedText(serverTitle, "usersOnServer");
         userListPopup.appendChild(serverTitle);
 
         users
@@ -376,7 +435,11 @@
 
         const sender = document.createElement("span");
         sender.className = "message-reply-sender";
-        sender.textContent = original ? original.sender : "Original message unavailable";
+        if (original) {
+            sender.textContent = original.sender;
+        } else {
+            setTranslatedText(sender, "originalUnavailable");
+        }
         header.appendChild(sender);
 
         if (original) {
@@ -462,7 +525,9 @@
         if (!isPrivateMessage) {
             box.tabIndex = 0;
             box.setAttribute("role", "group");
-            box.setAttribute("aria-label", `Message from ${sender}. Press Enter or Space to reply.`);
+            box.dataset.i18nAriaLabel = "messageReplyLabel";
+            box.dataset.sender = sender;
+            box.setAttribute("aria-label", translate("messageReplyLabel", { sender }));
             box.addEventListener("click", event => {
                 if (!event.target.closest("a")) {
                     startMessageReply(messageId, sender, text);
@@ -545,7 +610,7 @@
         newChannelInput.value = "";
         messageInput.value = "";
         channelTitle.textContent = currentChannel;
-        status.textContent = "Not connected";
+        setTranslatedText(status, "notConnected");
         status.classList.remove("connected");
         messages.replaceChildren();
         messagesById.clear();
@@ -556,6 +621,7 @@
         resetPrivateMessageMode();
         replyPreviewText.textContent = "";
         loginError.textContent = "";
+        delete loginError.dataset.i18n;
         loginError.hidden = true;
         messages.hidden = true;
         form.hidden = true;
@@ -569,10 +635,9 @@
     /* Join button: validate username and connect to the WebSocket */
     joinButton.addEventListener("click", () => {
         username = usernameInput.value.trim();
-        messageUsername.textContent = username;
 
         if (username.length < 1 || username.length > 20) {
-            alert("Username must contain 1-20 characters.");
+            alert(translate("invalidUsername"));
             return;
         }
 
@@ -586,7 +651,7 @@
         loginPending = true;
         updateJoinButton();
         loginError.hidden = true;
-        status.textContent = "Connecting...";
+        setTranslatedText(status, "connecting");
         status.classList.remove("connected");
 
         connection.addEventListener("open", () => {
@@ -625,6 +690,7 @@
             if (data.type === "channelChanged") {
                 currentChannel = data.channel;
                 loginPending = false;
+                messageUsername.textContent = username;
                 login.hidden = true;
                 exitButton.hidden = false;
                 messages.hidden = false;
@@ -646,7 +712,7 @@
                 messagesById.clear();
                 pendingReplyPreviews.clear();
 
-                status.textContent = "Connected";
+                setTranslatedText(status, "connected");
                 status.classList.add("connected");
                 switchingChannel = false;
                 updateSwitchChannelButton();
@@ -655,15 +721,23 @@
 
             // Server error.
             if (data.type === -1) {
-                const error = data.error || data.message || "Server error";
-                status.textContent = error;
+                const error = data.error || data.message;
+                if (error) {
+                    setServerError(status, error);
+                } else {
+                    setTranslatedText(status, "serverError");
+                }
                 if (!login.hidden) {
                     loginFailureShown = true;
                     if (error === "Username is already in use") {
                         usernameTakenName.textContent = username;
                         usernameTakenDialog.showModal();
                     } else {
-                        loginError.textContent = error;
+                        if (error) {
+                            setServerError(loginError, error);
+                        } else {
+                            setTranslatedText(loginError, "serverError");
+                        }
                         loginError.hidden = false;
                     }
                     connection.close();
@@ -675,7 +749,7 @@
 
             // Server status.
             if (data.type === 0) {
-                status.textContent = "Connected";
+                setTranslatedText(status, "connected");
                 status.classList.add("connected");
                 if (typeof data.status === "string") {
                     const prefix = "Currently at channel:";
@@ -698,7 +772,7 @@
                         data.user === username
                     );
                 addMessage(
-                    data.user || "Unknown",
+                    data.user || translate("unknown"),
                     data.message || "",
                     isPrivateMessage,
                     data.sent,
@@ -711,11 +785,11 @@
 
         connection.addEventListener("close", () => {
             if (socket !== connection) return;
-            status.textContent = "Disconnected";
+            setTranslatedText(status, "disconnected");
             status.classList.remove("connected");
             loginPending = false;
             if (!login.hidden && !loginFailureShown) {
-                loginError.textContent = "Connection closed. Please try again.";
+                setTranslatedText(loginError, "connectionClosedRetry");
                 loginError.hidden = false;
             }
             updateJoinButton();
@@ -725,11 +799,11 @@
 
         connection.addEventListener("error", () => {
             if (socket !== connection) return;
-            status.textContent = "Connection error";
+            setTranslatedText(status, "connectionError");
             status.classList.remove("connected");
             if (!login.hidden) {
                 loginFailureShown = true;
-                loginError.textContent = "Connection error. Please try again.";
+                setTranslatedText(loginError, "connectionErrorRetry");
                 loginError.hidden = false;
             }
         });
@@ -740,12 +814,12 @@
         const channel = newChannelInput.value.trim();
 
         if (channel.length < 1 || channel.length > 15) {
-            alert("Channel name must contain 1-15 characters.");
+            alert(translate("invalidChannel"));
             return;
         }
 
         if (!socket || socket.readyState !== WebSocket.OPEN) {
-            alert("Not connected to the server.");
+            alert(translate("notConnectedServer"));
             return;
         }
 
@@ -755,7 +829,7 @@
 
         switchingChannel = true;
         updateSwitchChannelButton();
-        status.textContent = "Switching channel...";
+        setTranslatedText(status, "switchingChannel");
         status.classList.remove("connected");
         clearMessageReply();
 

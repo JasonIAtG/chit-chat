@@ -9,7 +9,7 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_MODEL =
     process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 
-const BOT_NAME = "O4AIBot";
+const BOT_NAME = "ChitChat_AIBot";
 const CHANNEL = "AIBot";
 
 if (!GROQ_API_KEY) {
@@ -27,9 +27,9 @@ const conversationHistory = [];
 
 function systemPrompt(isPrivate) {
     return `
-You are O4 Chat's AI assistant.
+You are ChitChat's AI assistant.
 You are friendly, helpful, and concise.
-${isPrivate ? "You are chatting privately with a user." : "You are chatting with users in the O4 Chat AIBot channel."}
+${isPrivate ? "You are chatting privately with a user." : "You are chatting with users in the ChitChat AIBot channel."}
 Answer questions clearly and naturally.
 `;
 }

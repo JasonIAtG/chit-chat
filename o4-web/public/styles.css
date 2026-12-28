@@ -33,16 +33,16 @@
             --action-button-width: 8.33vw;
             --action-button-height: 4.39vh;
 
-            --palette-background: #0f1117; 
+            --palette-background: #010122; 
             --palette-surface: #1a1d27;     
             --palette-slate: #333a4d;       
-            --palette-blue: #2563eb;        
+            --palette-blue: #5d80ca;        
             --palette-lime: #668a2a;        
             --palette-white: #f1f5f9;       
             --palette-light-grey: #a3aec2;  
             --palette-black: #08090d;       
             --palette-red: #ef4444;         
-            --palette-connected: #34d399;   
+            --palette-connected: #17d402;   
             --palette-green: #5fa97a;       
 
             --background: var(--palette-background);
@@ -54,6 +54,7 @@
             --channel-button-background: var(--palette-slate);
             --channel-button-active: var(--palette-blue);
             --channel-background: var(--palette-lime);
+            --username-background: var(--palette-connected);
             --header-background: var(--palette-surface);
             --header-text: var(--palette-white);
             --status-text: var(--palette-light-grey);
@@ -92,7 +93,7 @@
             --reply-close-hover-text: var(--palette-white);
             --send-icon-color: var(--palette-green);
             --send-private-icon-color: var(--palette-red);
-            --send-icon-text: var(--palette-black);
+            --send-icon-text: var(--palette-white);
             --private-icon-color: var(--palette-black);
         }
 
@@ -106,7 +107,7 @@
             --palette-black: #000000;
             --palette-white: #ffffff;
             --palette-red: #e40000;
-            --palette-connected: #15ff00;
+            --palette-connected: #17d402;
             --palette-dark-beige: #c9cfab;
             --palette-light-grey: #f4f6eb;
 
@@ -119,6 +120,7 @@
             --channel-button-background: var(--palette-dark-beige);
             --channel-button-active: var(--palette-light-green);
             --channel-background: var(--palette-light-green);
+            --username-background: var(--palette-connected);
             --header-background: var(--palette-dark-green);
             --header-text: var(--palette-white);
             --status-text: var(--palette-black);
@@ -145,7 +147,7 @@
             --dialog-background: var(--palette-grey);
             --dialog-backdrop: #00000033;
             --scrollbar-track-background: var(--palette-beige);
-            --scrollbar-thumb-background: var(--palette-dark-green);
+            --scrollbar-thumb-background: var(--palette-light-green);
             --message-input-scrollbar-track: var(--palette-white);
             --message-hover-background: var(--palette-dark-beige);
             --private-message-text: var(--palette-black);
@@ -157,7 +159,7 @@
             --reply-close-hover-text: var(--palette-black);
             --send-icon-color: var(--palette-green);
             --send-private-icon-color: var(--palette-red);
-            --send-icon-text: var(--palette-black);
+            --send-icon-text: var(--palette-grey);
             --private-icon-color: var(--palette-black);
         }
 
@@ -563,7 +565,7 @@
             bottom: calc(100%);
             width: fit-content;
             height: var(--title-height);
-            background: var(--channel-background);
+            background: var(--username-background);
             border-radius: 5px 5px 0 0;
             display: flex;
             align-items: center;
@@ -636,7 +638,7 @@
             box-shadow: var(--control-shadow);
         }
 
-        /* Private recipient prefix and placeholder overlay */
+        /* Private recipient prefix and placeholder */
         .private-input-overlay {
             position: absolute;
             left: 8.33vw;
@@ -654,6 +656,7 @@
             display: none;
         }
 
+        /* Private recipient username*/
         .private-prefix {
             color: var(--private-prefix-text);
             font-size: clamp(16px, 2vh, 20px);
@@ -661,6 +664,7 @@
             white-space: pre;
         }
 
+        /* Private recipient placeholder */
         .private-placeholder {
             color: var(--input-text);
             opacity: 0.5;
@@ -765,6 +769,11 @@
             -webkit-mask: url("images/privateMessage.svg") center / contain no-repeat;
             mask: url("images/privateMessage.svg") center / contain no-repeat;
             pointer-events: none;
+        }
+
+        html:lang(fi) .private-icon {
+            -webkit-mask-image: url("images/privateMessageFIN.svg");
+            mask-image: url("images/privateMessageFIN.svg");
         }
 
         #privateMessageButton:hover,
@@ -1188,6 +1197,15 @@
         .exit-button:focus-visible {
             outline: 2px solid var(--text);
             outline-offset: 2px;
+        }
+
+        #languageSelect {
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: clamp(10px, 1.8vh, 12px);
         }
 
         /* Theme switcher label */
